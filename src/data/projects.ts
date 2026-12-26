@@ -400,9 +400,9 @@ The final concept proposed a wearable insole system incorporating pressure senso
     id: '3',
     title: 'RoboCup — Autonomous Arena Robot',
     category: 'bachelor project',
-    year: 'Bachelor',
+    year: '2016',
     slug: 'robocup',
-    coverImage: '/images/RoboCup.jpg',
+    coverImage: '/images/Robocup/RoboCup.jpg',
     location: 'University of Canterbury',
     skills: [
       'Arduino C++',
@@ -419,25 +419,25 @@ A custom PCB was designed and fabricated to integrate the sensors, actuators, an
     images: [
       {
         id: '3-1',
-        src: '/images/RoboCup.jpg',
+        src: '/images/Robocup/RoboCup.jpg',
         alt: 'Finished autonomous competition robot',
         aspectRatio: 'portrait',
       },
       {
         id: '3-2',
-        src: '/images/Embedded_hardware_Robo.png',
+        src: '/images/Robocup/Embedded_hardware_Robo.png',
         alt: 'Schematic of embedded hardware controlled via Arduino',
         aspectRatio: 'landscape',
       },
       {
         id: '3-3',
-        src: '/images/Solidworks drawing of RoboCup.PNG',
+        src: '/images/Robocup/Solidworks drawing of RoboCup.PNG',
         alt: 'SolidWorks CAD render of the robot chassis',
         aspectRatio: 'square',
       },
       {
         id: '3-4',
-        src: '/images/PCB.png',
+        src: '/images/Robocup/PCB.png',
         alt: 'Custom PCB schematic for robot electronics',
         aspectRatio: 'landscape',
       },
