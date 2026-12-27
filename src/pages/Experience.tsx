@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import { Briefcase, GraduationCap } from 'lucide-react';
@@ -25,14 +25,13 @@ for (const row of timeline) {
 
 interface RowProps {
   row: TimelineRow;
-  liftedId?: string;
   onOpen: (id: string) => void;
 }
 
-function Row({ row, ...card }: RowProps) {
+const Row = memo(function Row({ row, ...card }: RowProps) {
   if (row.centre) {
     return (
-      <li className="md:max-w-lg mx-auto">
+      <li className="md:max-w-3xl mx-auto">
         <RoleCard role={row.centre} side="centre" {...card} />
       </li>
     );
@@ -41,7 +40,7 @@ function Row({ row, ...card }: RowProps) {
     row[side] ? (
       <div className="flex flex-col gap-6">
         {row[side]!.map((role) => (
-          <RoleCard key={role.id} role={role} side={side} periodOutside={isSingle(row)} {...card} />
+          <RoleCard key={role.id} role={role} side={side} periodOutside={isSingle(row)} compact={row[side]!.length < (row[side === 'left' ? 'right' : 'left']?.length ?? 0)} {...card} />
         ))}
       </div>
     ) : (
@@ -61,7 +60,7 @@ function Row({ row, ...card }: RowProps) {
       {column('right')}
     </li>
   );
-}
+});
 
 export default function Experience() {
   const line = useRef<HTMLDivElement>(null);
@@ -75,7 +74,9 @@ export default function Experience() {
   const roleId = (location.state as { role?: string } | null)?.role;
   const [shown, setShown] = useState<string>();
 
-  const open = (role: string) => navigate({ ...location }, { state: { role } });
+  const here = useRef(location);
+  here.current = location;
+  const open = useCallback((role: string) => navigate({ ...here.current }, { state: { role } }), [navigate]);
   const close = useCallback(() => navigate(-1), [navigate]);
 
   const arrived = useRef(false);
@@ -124,7 +125,7 @@ export default function Experience() {
               </div>
               <ol className="relative space-y-6 md:space-y-10">
                 {timeline.map((row, i) => (
-                  <Row key={i} row={row} liftedId={shown} onOpen={open} />
+                  <Row key={i} row={row} onOpen={open} />
                 ))}
               </ol>
             </div>

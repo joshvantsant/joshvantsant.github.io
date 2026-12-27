@@ -10,8 +10,10 @@
  *
  * PHOTOS: put a picture in src/assets/experience/ named after the role's id, for example
  * isispace.jpg (jpg, jpeg, png or webp). It appears by itself. Without one, an icon is shown.
+ * Two photos side by side (centre cards): canada-1.jpg and canada-2.jpg.
+ * A logo instead of a photo: logos/isispace-light.webp and logos/isispace-dark.webp, transparent.
  *
- * PROJECTS: list slugs from projects.ts. Tapping the card then brings it to the top with those projects below.
+ * PROJECTS: list slugs from projects.ts, or 'shoe' for the tile that is still in progress. Tapping the card then brings it to the top with those projects below.
  */
 export type RoleKind = 'education' | 'research' | 'industry' | 'overseas';
 
@@ -39,11 +41,24 @@ export const timeline: TimelineRow[] = [
   {
     left: [
       {
+        id: 'researcher',
+        kind: 'research',
+        title: 'Researcher',
+        organisation: 'TU Delft · Industrial Design Engineering',
+        period: '2026 – present',
+        description: 'Computational design of compliant metamaterials, with Dr. Jun Wu.',
+        projects: ['shoe'],
+      },
+    ],
+  },
+  {
+    left: [
+      {
         id: 'research-assistant',
         kind: 'research',
         title: 'Research Assistant',
         organisation: 'TU Delft · BioMorphic Intelligence Lab',
-        period: '2025 – present',
+        period: '2025 – 2026',
         description: 'Development of soft robotic grippers and bio-inspired systems for adaptive manipulation.',
         projects: ['microspine_gripper', 'soft-space-gripper'],
         photoPosition: '50% 80%',
@@ -56,7 +71,7 @@ export const timeline: TimelineRow[] = [
         title: 'Space & Mechanical Design Engineer',
         organisation: 'ISISpace',
         period: '2025',
-        description: 'Space hardware design and mechanical system development for small satellite platforms.',
+        description: 'Assembly and integration testing of satellite deployer systems, with Python control and data logging for thermal chamber tests.',
       },
     ],
   },
@@ -106,9 +121,9 @@ export const timeline: TimelineRow[] = [
       id: 'canada',
       kind: 'overseas',
       title: 'Overseas Experience',
-      organisation: 'Whistler, Canada',
+      organisation: 'Whistler Blackcomb, Canada',
       period: '2019 – 2020',
-      description: 'Lived and worked abroad as supervisor of a ski rental shop.',
+      description: 'Supervisor rental technician.',
     },
   },
   {
@@ -141,15 +156,15 @@ export const timeline: TimelineRow[] = [
         id: 'professional-internship',
         kind: 'industry',
         title: 'Professional Internship',
-        organisation: 'Alongside the BE(Hons)',
-        period: '2016',
-        description: 'Professional engineering internship completed during my bachelor.',
+        organisation: 'Vector AMS · Christchurch, New Zealand',
+        period: '2017',
+        description: 'Designed and assembled signal testers for smart meter installations, from circuit board to enclosure.',
       },
       {
         id: 'practical-internship',
         kind: 'industry',
         title: 'Practical Internship',
-        organisation: 'Christchurch, New Zealand',
+        organisation: 'Uniweld · Christchurch, New Zealand',
         period: '2015',
         description: 'Hands-on workshop experience in fabrication, welding and wire forming.',
         projects: ['uniweld'],

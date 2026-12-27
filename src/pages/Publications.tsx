@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
+import { DrawingImage } from '@/components/portfolio/DrawingImage';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { projects } from '@/data/projects';
@@ -75,7 +76,7 @@ export default function Publications() {
                           aria-label={`Project: ${project.title}`}
                           className="group relative flex items-center overflow-hidden border-b md:border-b-0 md:border-r border-border bg-background focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground"
                         >
-                          <img
+                          <DrawingImage
                             src={project.drawing}
                             alt=""
                             loading="lazy"

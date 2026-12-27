@@ -1,12 +1,18 @@
-import { useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Intro } from '@/components/intro/Intro';
 import { IntroContext, IntroPhase, shouldPlayIntro } from '@/lib/intro';
-import Home from './Home';
-import Portfolio from './Portfolio';
+import HomeSection from './Home';
+import PortfolioSection from './Portfolio';
 import Experience from './Experience';
-import Publications from './Publications';
-import AboutConnect from './AboutConnect';
+import PublicationsSection from './Publications';
+import AboutConnectSection from './AboutConnect';
+
+// Opening a role changes the address state; only Experience needs to know.
+const Home = memo(HomeSection);
+const Portfolio = memo(PortfolioSection);
+const Publications = memo(PublicationsSection);
+const AboutConnect = memo(AboutConnectSection);
 
 /**
  * Single-page layout — all sections stacked vertically.

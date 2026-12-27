@@ -72,10 +72,10 @@ The project followed a complete engineering workflow: candidate mechanism geomet
       'Space mechanism design',
       'Prototype testing',
     ],
-    description: `Supervised by Prof. Salua Hamaza and Dr. Fernando Ruiz Vincueria, I am currently contributing to the development of bio-inspired robotic systems for future space applications at the BioMorphic Intelligence Lab. My work focuses on shape memory alloy (SMA) actuated soft robotic grippers designed for lightweight, adaptable, and compliant interaction in extraterrestrial environments.
-Current research investigates the performance of SMA actuation and heat dissipation behaviour under vacuum conditions, with ongoing work contributing toward multiple research publications. This includes the design, fabrication, and experimental testing of functional prototypes within vacuum and thermal chamber environments to better understand actuation efficiency and thermal response in space-like conditions.
-Alongside this research, I am independently leading the development of a soft robotic rock gripper for interplanetary sampling applications, for which I will be first author on the resulting publication. The gripper incorporates integrated micro-hook structures within a compliant 3D printed architecture, enabling secure and adaptive grasping across irregular rock geometries while maintaining a lightweight and mechanically simple design.
-This project has provided extensive experience across the full research and development pipeline, including CAD design, iterative prototyping, experimental validation, vacuum testing, and the integration of compliant actuation systems for extreme environments.`,
+    description: `Supervised by Prof. Salua Hamaza and Dr. Fernando Ruiz Vincueria, I contributed to the development of bio-inspired robotic systems for future space applications at the BioMorphic Intelligence Lab. My work focused on shape memory alloy (SMA) actuated soft robotic grippers designed for lightweight, adaptable, and compliant interaction in extraterrestrial environments.
+The research investigated the performance of SMA actuation and heat dissipation behaviour under vacuum conditions. This included the design, fabrication, and experimental testing of functional prototypes within vacuum and thermal chamber environments to better understand actuation efficiency and thermal response in space-like conditions.
+Alongside this research, I independently led the development of a soft robotic rock gripper for interplanetary sampling applications, for which I will be first author on the resulting publication. The gripper incorporates integrated micro-hook structures within a compliant 3D printed architecture, enabling secure and adaptive grasping across irregular rock geometries while maintaining a lightweight and mechanically simple design.
+This project provided extensive experience across the full research and development pipeline, including CAD design, iterative prototyping, experimental validation, vacuum testing, and the integration of compliant actuation systems for extreme environments.`,
     images: [
       {
         id: '4-1',
@@ -224,7 +224,7 @@ This project has provided extensive experience across the full research and deve
       'Microspines',
     ],
     notes: 'Soft robotic gripper for interplanetary rock sampling, integrating microspine structures into a compliant 3D printed architecture. First-author publication in preparation.',
-    description: `I'm developing a soft robotic gripper for interplanetary rock sampling at TU Delft's BioMorphic Intelligence Lab, and I'll be first author on the resulting publication. The gripper combines a compliant, 3D printed body with integrated microspine structures so it can secure irregular rock geometries without needing a precise pre-planned grasp.`,
+    description: `I developed a soft robotic gripper for interplanetary rock sampling at TU Delft's BioMorphic Intelligence Lab, and I'll be first author on the resulting publication. The gripper combines a compliant, 3D printed body with integrated microspine structures so it can secure irregular rock geometries without needing a precise pre-planned grasp.`,
     link: {
       label: 'Publication (in preparation)',
       url: '#',

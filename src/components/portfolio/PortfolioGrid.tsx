@@ -3,7 +3,7 @@ import type { Project } from '@/types';
 import { introActs } from '@/data/intro';
 import { IntroContext } from '@/lib/intro';
 import { ProjectCard } from './ProjectCard';
-import { UpcomingCard } from './UpcomingCard';
+import { ShoeCard, UpcomingCard } from './UpcomingCard';
 
 interface PortfolioGridProps {
   projects: Project[];
@@ -22,14 +22,15 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
     const project = projects.find((p) => p.slug === slug);
     return project ? [{ slug, node: <ProjectCard project={project} aspectRatio="landscape" showCategory /> }] : [];
   });
-  // Then the project in progress (unless the opening shows it), and everything else.
+  // Then the projects in progress (the manta ray unless the opening shows it), and everything else.
   const rest = projects.filter((p) => !introActs.some((a) => a.slug === p.slug));
   const others = [
+    { key: 'shoe', slug: 'shoe', node: <ShoeCard /> },
     ...(introActs.some((a) => a.slug === 'upcoming') ? [] : [{ key: 'upcoming', slug: 'upcoming', node: <UpcomingCard /> }]),
     ...rest.map((project, i) => ({
       key: project.id,
       slug: project.slug,
-      node: <ProjectCard project={project} aspectRatio="landscape" showCategory index={i + 4} />,
+      node: <ProjectCard project={project} aspectRatio="landscape" showCategory index={i + 5} />,
     })),
   ];
 

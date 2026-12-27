@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import type { Project } from '@/types';
+import { DrawingImage } from './DrawingImage';
 import { cn } from '@/lib/utils';
 import { isVideoSrc } from '@/lib/utils';
 
@@ -12,6 +13,8 @@ interface ProjectCardProps {
   index?: number;
   /** Already on screen elsewhere: appear at once instead of fading in. */
   still?: boolean;
+  /** Only the drawing, without what appears on hover. For while the tile is moving. */
+  bare?: boolean;
 }
 
 /**
@@ -31,6 +34,7 @@ export function ProjectCard({
   showCategory = true,
   index = 0,
   still = false,
+  bare = false,
 }: ProjectCardProps) {
   const [isLoaded, setIsLoaded] = React.useState(still);
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -38,6 +42,7 @@ export function ProjectCard({
 
   const hasHoverVideo = !!project.heroVideo;
   const hasDrawing = !!project.drawing;
+  const drawingOnly = bare && hasDrawing;
 
   const handleMouseEnter = () => { 
     videoRef.current?.play().catch(() => {});
@@ -87,8 +92,8 @@ export function ProjectCard({
 
           {/* Project drawing (default view). Inverted + hue-rotated in dark mode so red accents stay red. */}
           {hasDrawing && (
-            <img
-              src={project.drawing}
+            <DrawingImage
+              src={project.drawing!}
               alt=""
               aria-hidden="true"
               className={cn(
@@ -103,7 +108,7 @@ export function ProjectCard({
           )}
 
           {/* Photo: shown on hover when there is a drawing, otherwise the default */}
-          <motion.img
+          {!drawingOnly && <motion.img
             src={project.coverImage}
             alt={project.title}
             className={cn(
@@ -117,9 +122,9 @@ export function ProjectCard({
             loading={hasDrawing ? 'lazy' : index < 6 ? 'eager' : 'lazy'}
             decoding="async"
             onLoad={() => { if (!hasDrawing) setIsLoaded(true); }}
-          />
+          />}
 
-          {hasHoverVideo && (   
+          {hasHoverVideo && !drawingOnly && (
             <video
               ref={videoRef}
               src={project.heroVideo}
@@ -132,7 +137,7 @@ export function ProjectCard({
           )}
 
           {/* ── Hover overlay ──────────────────────────────────────────────── */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          {!drawingOnly && <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
             <div className="absolute bottom-0 left-0 right-0 p-5 space-y-3">
 
               {/* Title */}
@@ -196,7 +201,7 @@ export function ProjectCard({
                 </p>
               )}
             </div>
-          </div>
+          </div>}
 
           {/* Subtle hover border */}
           <div className="absolute inset-0 border-2 border-white/0 group-hover:border-white/10 transition-colors duration-500" />
