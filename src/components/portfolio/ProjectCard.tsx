@@ -33,7 +33,8 @@ export function ProjectCard({
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const ratio = aspectRatio || 'landscape';
 
-  const hasHoverVideo = !!project.heroVideo; 
+  const hasHoverVideo = !!project.heroVideo;
+  const hasDrawing = !!project.drawing;
 
   const handleMouseEnter = () => { 
     videoRef.current?.play().catch(() => {});
@@ -81,18 +82,38 @@ export function ProjectCard({
           {/* Loading placeholder */}
           {!isLoaded && <div className="absolute inset-0 bg-muted animate-pulse" />}
 
+          {/* Project drawing (default view). Inverted + hue-rotated in dark mode so red accents stay red. */}
+          {hasDrawing && (
+            <img
+              src={project.drawing}
+              alt=""
+              aria-hidden="true"
+              className={cn(
+                'absolute inset-0 w-full h-full object-cover bg-background dark:invert dark:hue-rotate-180 dark:bg-foreground transition-opacity duration-500',
+                isLoaded ? 'opacity-100' : 'opacity-0',
+                'group-hover:opacity-0',
+              )}
+              loading={index < 6 ? 'eager' : 'lazy'}
+              decoding="async"
+              onLoad={() => setIsLoaded(true)}
+            />
+          )}
+
+          {/* Photo: shown on hover when there is a drawing, otherwise the default */}
           <motion.img
             src={project.coverImage}
             alt={project.title}
             className={cn(
               'absolute inset-0 w-full h-full object-cover transition-all duration-700',
-              isLoaded ? 'opacity-100' : 'opacity-0',
+              hasDrawing
+                ? 'opacity-0 group-hover:opacity-100'
+                : isLoaded ? 'opacity-100' : 'opacity-0',
               'group-hover:scale-110',
               hasHoverVideo && 'group-hover:opacity-0',
             )}
-            loading={index < 6 ? 'eager' : 'lazy'}
+            loading={hasDrawing ? 'lazy' : index < 6 ? 'eager' : 'lazy'}
             decoding="async"
-            onLoad={() => setIsLoaded(true)}
+            onLoad={() => { if (!hasDrawing) setIsLoaded(true); }}
           />
 
           {hasHoverVideo && (   

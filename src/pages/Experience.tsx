@@ -48,7 +48,7 @@ const industryExperience = [
   {
     title: 'Mechanical Design Consultant',
     organisation: 'Brevity',
-    period: "Jan '18 - Jan '20",
+    period: "2018 - 2019",
     description: "Designed, managed, and delivered multiple mechanical projects across industries and cities in New Zealand.",
   },
 ];

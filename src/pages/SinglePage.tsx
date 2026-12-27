@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Intro } from '@/components/intro/Intro';
+import { IntroContext, IntroPhase, shouldPlayIntro } from '@/lib/intro';
 import Home from './Home';
 import Portfolio from './Portfolio';
 import Experience from './Experience';
 import Publications from './Publications';
-import Contact from './Contact';
+import AboutConnect from './AboutConnect';
 
 /**
  * Single-page layout — all sections stacked vertically.
@@ -12,14 +14,20 @@ import Contact from './Contact';
  * If the URL already has a hash on load (e.g. /#projects), we scroll there.
  *
  * Section IDs:
- *   #home        → landing / intro
- *   #projects    → portfolio grid
- *   #experience  → work & education timeline
+ *   #home         → full-screen name (phones only)
+ *   #projects     → portfolio grid
+ *   #experience   → work & education timeline
  *   #publications → papers / reports
- *   #connect     → contact form
+ *   #connect      → about me + contact
+ *
+ * The opening animation plays once per visit on top of this page.
  */
 export default function SinglePage() {
   const location = useLocation();
+  const [phase, setPhase] = useState<IntroPhase>(() => (shouldPlayIntro() ? 'playing' : 'done'));
+  const [showIntro] = useState(phase === 'playing');
+  const land = useCallback(() => setPhase('landing'), []);
+  const finish = useCallback(() => setPhase('done'), []);
 
   useEffect(() => {
     const hash = window.location.hash.slice(1); // strip the leading '#'
@@ -33,7 +41,9 @@ export default function SinglePage() {
   }, [location.hash]);
 
   return (
-    <main>
+    <IntroContext.Provider value={phase}>
+      {showIntro && phase !== 'done' && <Intro onLand={land} onDone={finish} />}
+
       <section id="home" aria-label="Introduction">
         <Home />
       </section>
@@ -50,9 +60,9 @@ export default function SinglePage() {
         <Publications />
       </section>
 
-      <section id="connect" aria-label="Contact">
-        <Contact />
+      <section id="connect" aria-label="About and contact">
+        <AboutConnect />
       </section>
-    </main>
+    </IntroContext.Provider>
   );
 }

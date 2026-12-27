@@ -7,14 +7,17 @@ import { ThemeToggle } from './ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { photographerInfo } from '@/data/photographer';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { name: 'Home',         sectionId: 'home' },
   { name: 'Projects',     sectionId: 'projects' },
   { name: 'Experience',   sectionId: 'experience' },
   { name: 'Publications', sectionId: 'publications' },
+  { name: 'About',        sectionId: 'connect' },
 ];
+
+const sectionIds = navLinks.map(l => l.sectionId);
 
 /**
  * Tracks which section is currently in view by comparing scroll position
@@ -46,18 +49,21 @@ function useActiveSection(sectionIds: string[]) {
   return active;
 }
 
+const [firstName, ...otherNames] = photographerInfo.name.toUpperCase().split(' ');
+const restName = otherNames.join(' ');
+
 export function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isScrolled } = useScrollPosition();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const sectionIds = navLinks.map(l => l.sectionId);
-  const activeSection = useActiveSection(sectionIds);
+    const activeSection = useActiveSection(sectionIds);
 
-  // Transparent only on the homepage hero when not scrolled
+  // Transparent only over the full-screen name, which only phones have
+  const isPhone = useIsMobile();
   const isOnHome = location.pathname === '/';
-  const isTransparent = isOnHome && !isScrolled;
+  const isTransparent = isPhone && isOnHome && !isScrolled;
 
   const handleNavClick = (e: React.MouseEvent, sectionId: string) => {
     e.preventDefault();
@@ -89,7 +95,11 @@ export function Header() {
           {/* Logo */}
           <a
             href="#home"
-            onClick={(e) => handleNavClick(e, 'home')}
+            onClick={(e) => {
+              if (!isOnHome) return handleNavClick(e, 'projects');
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             className={cn(
               'text-lg font-light tracking-widest transition-colors duration-300',
               isTransparent
@@ -102,7 +112,9 @@ export function Header() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              {photographerInfo.name.toUpperCase()}
+              {/* two parts, so the opening animation can land each line of the name here */}
+              <span data-logo-part="0">{firstName}</span>{' '}
+              <span data-logo-part="1">{restName}</span>
             </motion.span>
           </a>
 

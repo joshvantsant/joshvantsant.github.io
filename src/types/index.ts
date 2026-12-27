@@ -35,6 +35,8 @@ export interface Project {
   category: ProjectCategory;
   year: string;
   coverImage: string;
+  /** Technical-drawing thumbnail shown on project cards (photo/video appears on hover). */
+  drawing?: string;
   heroVideo?: string;   // Optional video is required
   images: ProjectImage[];
   description: string;

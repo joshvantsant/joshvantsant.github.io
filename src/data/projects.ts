@@ -20,6 +20,7 @@ export const projects: Project[] = [
     year: 'Master',
     slug: 'compliant-chronograph',
     coverImage: '/images/compliant_thesis/Flexous.png',
+    drawing: '/images/drawings/compliant-chronograph.svg',
     client: 'Flexous Mechanisms · TU Delft',
     location: 'Delft, Netherlands',
     skills: [
@@ -59,6 +60,7 @@ The project followed a complete engineering workflow: candidate mechanism geomet
     year: 'Graduate',
     slug: 'soft-space-gripper',
     coverImage: '/images/BioMorphicLab/SMA_overview.jpg',
+    drawing: '/images/drawings/soft-space-gripper.svg',
     heroVideo: '/images/BioMorphicLab/Vacuum_gripper.mp4',
     client: 'TU Delft',
     location: 'Delft, Netherlands',
@@ -99,6 +101,7 @@ This project has provided extensive experience across the full research and deve
     year: '2026',
     slug: 'orcahand',
     coverImage: '/images/Orca/Orca_mould.jpeg',
+    drawing: '/images/drawings/orcahand.svg',
     heroVideo: '/images/Orca/Orca_assembly.mp4',
     client: 'Personal Project',
     location: 'Delft, Netherlands',
@@ -147,6 +150,7 @@ This project has provided extensive experience across the full research and deve
     slug: 'joint-industry-project',
     // TODO: Replace with an actual project photo
     coverImage: '/images/JIP/vela.png',
+    drawing: '/images/drawings/joint-industry-project.svg',
     // TODO: Fill in the company / consortium name
     client: 'Layco · TU Delft',
     location: 'Uganda · Delft, Netherlands',
@@ -207,6 +211,7 @@ This project has provided extensive experience across the full research and deve
     year: 'Graduate',
     slug: 'microspine_gripper',
     coverImage: '/images/BioMorphicLab/microspine_hold.jpeg',
+    drawing: '/images/drawings/microspine_gripper.svg',
     heroVideo: '/images/BioMorphicLab/microspine_video.mp4',
     client: 'TU Delft · BioMorphic Intelligence Lab',
     location: 'Delft, Netherlands',
@@ -292,6 +297,7 @@ This project has provided extensive experience across the full research and deve
     slug: 'master-design-project-biomechatronics',
     
     coverImage: '/images/Lower_Limb_design/CAD_Model.jpg',
+    drawing: '/images/drawings/master-design-project-biomechatronics.svg',
     
     location: 'Delft, Netherlands',
     client: "TU Delft",
@@ -331,10 +337,11 @@ The final concept proposed a wearable insole system incorporating pressure senso
     id: '7',
     title: 'Honours Research Project',
     category: 'research project',
-    year: 'Master',
+    year: '2024',
     slug: 'honours-project',
     // TODO: Replace with an actual project photo
     coverImage: '/images/Honours/honours.webp',
+    drawing: '/images/drawings/honours-project.svg',
     location: 'Delft, Netherlands',
     skills: [
       // TODO: Add skills from your honours project
@@ -403,6 +410,8 @@ The final concept proposed a wearable insole system incorporating pressure senso
     year: '2016',
     slug: 'robocup',
     coverImage: '/images/Robocup/RoboCup.jpg',
+    drawing: '/images/drawings/robocup.svg',
+    heroVideo: '/images/Robocup/RoboCup_cropped.mp4',
     location: 'University of Canterbury',
     skills: [
       'Arduino C++',
@@ -449,9 +458,10 @@ A custom PCB was designed and fabricated to integrate the sensors, actuators, an
     id: '2',
     title: 'Uniweld — Workshop Internship',
     category: 'internship',
-    year: 'Bachelor',
+    year: '2015',
     slug: 'uniweld',
     coverImage: '/images/Uniweld/Uniweld.jpg',
+    drawing: '/images/drawings/uniweld.svg',
     location: 'Christchurch, New Zealand',
     skills: [
       'MIG/TIG welding',
@@ -506,6 +516,7 @@ Alongside this I manufactured custom wire racking products: cutting heavy-gauge 
     year: '2020–2022',
     slug: 'hawkes-bay-healthcare-project-management',
     coverImage: '/images/HBDHB/helicopter.jpeg',
+    drawing: '/images/drawings/hawkes-bay-hospital.svg',
     client: 'Health New Zealand | Te Whatu Ora Te Matau a Māui',
     location: 'Hastings, New Zealand',
   
@@ -562,9 +573,10 @@ Alongside this I manufactured custom wire racking products: cutting heavy-gauge 
     id: '9',
     title: 'Mechanical Engineering Consultant at BVT',
     category: 'industry',
-    year: '2018–2020',
+    year: '2018–2019',
     slug: 'bvt-mechanical-engineering',
     coverImage: '/images/BVT/Construction.jpeg',
+    drawing: '/images/drawings/bvt-mechanical-engineering.svg',
     client: 'BVT Engineering',
     location: 'Christchurch, New Zealand',
   
@@ -621,9 +633,10 @@ Alongside this I manufactured custom wire racking products: cutting heavy-gauge 
     id: '10',
     title: 'Medical Device Prototyping',
     category: 'master project',
-    year: 'Master',
+    year: '2023',
     slug: 'medical-device-prototyping',
     coverImage: '/images/MDP/annotated.png',
+    drawing: '/images/drawings/medical-device-prototyping.svg',
     client: 'TU Delft',
     location: 'Delft, Netherlands',
     skills: [

@@ -199,3 +199,6 @@ All colors MUST be HSL.
     display: none;
   }
 }
+
+/* Opening animation: the header name stays hidden until the big one lands on it */
+[data-intro='on'] [data-logo-part] { visibility: hidden; }

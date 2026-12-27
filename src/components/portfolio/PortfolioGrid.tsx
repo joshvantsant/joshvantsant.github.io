@@ -1,46 +1,62 @@
-import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useContext } from 'react';
 import type { Project } from '@/types';
+import { introActs } from '@/data/intro';
+import { IntroContext } from '@/lib/intro';
 import { ProjectCard } from './ProjectCard';
+import { UpcomingCard } from './UpcomingCard';
 
 interface PortfolioGridProps {
   projects: Project[];
 }
 
 /**
- * Professional portfolio grid using CSS Grid
- * Uniform rows with consistent spacing
- * Responsive: 3 columns desktop, 2 tablet, 1 mobile
+ * Portfolio grid: 3 columns desktop, 2 tablet, 1 mobile.
+ * The first row holds the three drawings from the opening animation.
  */
 export function PortfolioGrid({ projects }: PortfolioGridProps) {
+  const phase = useContext(IntroContext);
+
+  // First row, in the order of the opening animation. Anything not found in projects.ts is left out.
+  const featured = introActs.flatMap(({ slug }) => {
+    if (slug === 'upcoming') return [{ slug, node: <UpcomingCard /> }];
+    const project = projects.find((p) => p.slug === slug);
+    return project ? [{ slug, node: <ProjectCard project={project} aspectRatio="landscape" showCategory /> }] : [];
+  });
+  // Then the project in progress (unless the opening shows it), and everything else.
+  const rest = projects.filter((p) => !introActs.some((a) => a.slug === p.slug));
+  const others = [
+    ...(introActs.some((a) => a.slug === 'upcoming') ? [] : [{ key: 'upcoming', node: <UpcomingCard /> }]),
+    ...rest.map((project, i) => ({
+      key: project.id,
+      node: <ProjectCard project={project} aspectRatio="landscape" showCategory index={i + 4} />,
+    })),
+  ];
+
   return (
-    <motion.div
-      layout
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-    >
-      <AnimatePresence mode="popLayout">
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            layout
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ 
-              duration: 0.5,
-              delay: index * 0.05,
-              layout: { duration: 0.4 }
-            }}
-          >
-            <ProjectCard
-              project={project}
-              aspectRatio="landscape"
-              showCategory={true}
-              index={index}
-            />
-          </motion.div>
-        ))}
-      </AnimatePresence>
-    </motion.div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {/* The flying tiles stand in for the first row until they land. */}
+      {featured.map(({ slug, node }) => (
+        <div
+          key={slug}
+          data-intro-tile={slug}
+          style={{ visibility: phase === 'done' ? 'visible' : 'hidden' }}
+        >
+          {node}
+        </div>
+      ))}
+      {others.map(({ key, node }, i) => (
+        <div
+          key={key}
+          className="transition-[opacity,transform] duration-1000 ease-out"
+          style={{
+            opacity: phase === 'playing' ? 0 : 1,
+            transform: phase === 'playing' ? 'translateY(24px) scale(.97)' : 'none',
+            transitionDelay: phase === 'landing' ? `${350 + i * 50}ms` : '0ms',
+          }}
+        >
+          {node}
+        </div>
+      ))}
+    </div>
   );
 }
