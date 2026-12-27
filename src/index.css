@@ -202,3 +202,6 @@ All colors MUST be HSL.
 
 /* Opening animation: the header name stays hidden until the big one lands on it */
 [data-intro='on'] [data-logo-part] { visibility: hidden; }
+
+/* A project tile that is visiting the experience timeline leaves its place in the grid empty */
+[data-project][data-away] { visibility: hidden !important; }

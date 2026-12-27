@@ -25,9 +25,10 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
   // Then the project in progress (unless the opening shows it), and everything else.
   const rest = projects.filter((p) => !introActs.some((a) => a.slug === p.slug));
   const others = [
-    ...(introActs.some((a) => a.slug === 'upcoming') ? [] : [{ key: 'upcoming', node: <UpcomingCard /> }]),
+    ...(introActs.some((a) => a.slug === 'upcoming') ? [] : [{ key: 'upcoming', slug: 'upcoming', node: <UpcomingCard /> }]),
     ...rest.map((project, i) => ({
       key: project.id,
+      slug: project.slug,
       node: <ProjectCard project={project} aspectRatio="landscape" showCategory index={i + 4} />,
     })),
   ];
@@ -39,14 +40,16 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
         <div
           key={slug}
           data-intro-tile={slug}
+          data-project={slug}
           style={{ visibility: phase === 'done' ? 'visible' : 'hidden' }}
         >
           {node}
         </div>
       ))}
-      {others.map(({ key, node }, i) => (
+      {others.map(({ key, slug, node }, i) => (
         <div
           key={key}
+          data-project={slug}
           className="transition-[opacity,transform] duration-1000 ease-out"
           style={{
             opacity: phase === 'playing' ? 0 : 1,

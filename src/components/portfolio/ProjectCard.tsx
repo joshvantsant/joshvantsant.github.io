@@ -10,6 +10,8 @@ interface ProjectCardProps {
   aspectRatio?: 'portrait' | 'landscape' | 'square';
   showCategory?: boolean;
   index?: number;
+  /** Already on screen elsewhere: appear at once instead of fading in. */
+  still?: boolean;
 }
 
 /**
@@ -28,8 +30,9 @@ export function ProjectCard({
   aspectRatio,
   showCategory = true,
   index = 0,
+  still = false,
 }: ProjectCardProps) {
-  const [isLoaded, setIsLoaded] = React.useState(false);
+  const [isLoaded, setIsLoaded] = React.useState(still);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const ratio = aspectRatio || 'landscape';
 
@@ -66,7 +69,7 @@ export function ProjectCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={still ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >

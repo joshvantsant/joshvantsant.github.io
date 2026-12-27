@@ -31,7 +31,8 @@ export default function SinglePage() {
 
   useEffect(() => {
     const hash = window.location.hash.slice(1); // strip the leading '#'
-    if (hash) {
+    // Coming back to an opened role: the experience section finds its own place
+    if (hash && !location.state?.role) {
       // Small delay lets React finish rendering before we try to scroll
       const timer = setTimeout(() => {
         document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });

@@ -1,83 +1,134 @@
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { ExternalLink } from 'lucide-react';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { projects } from '@/data/projects';
 
-const publications = [
+interface Publication {
+  title: string;
+  /** In the order of the paper. */
+  authors: string[];
+  type: string;
+  venue: string;
+  year: string;
+  description: string;
+  link: string;
+  linkLabel: string;
+  /** Slug from projects.ts: shows that project's drawing next to the paper. */
+  project?: string;
+}
+
+// Newest first
+const publications: Publication[] = [
+  {
+    title: 'SMA-Based Actuation for Soft Robotic Grippers in Space Applications',
+    authors: ['F. Ruiz Vincueria', "J. van 't Sant", 'S. Hamaza'],
+    type: 'Journal article',
+    venue: 'IEEE Robotics and Automation Letters, vol. 11, no. 12',
+    year: '2026',
+    description:
+      'Soft grippers for space need actuators that are light and frugal with power. This paper tests tendons made from shape memory alloy in vacuum, where less heat is lost to the surroundings: they heat up faster and use less energy, at the cost of cooling down more slowly.',
+    link: 'https://ieeexplore.ieee.org/document/11740142',
+    linkLabel: 'Read on IEEE Xplore',
+    project: 'soft-space-gripper',
+  },
   {
     title: 'The design of a compliant horizontal clutch and braking system for chronographs',
-    authors: 'van \'t Sant, J.W.',
-    venue: 'MSc Thesis, TU Delft',
+    authors: ["J.W. van 't Sant"],
+    type: 'MSc thesis',
+    venue: 'TU Delft',
     year: '2024',
-    status: 'under-embargo' as const,
+    description:
+      'Design, modelling and evaluation of a compliant bi-state switching mechanism, made to be fabricated from a silicon wafer and integrated with the clutch and brake of a mechanical chronograph. Validated with a pseudo-rigid body model and a finite element model, and demonstrated with a scaled PETG prototype.',
     link: 'https://repository.tudelft.nl/record/uuid:541e0440-0b79-45f1-97a7-a98760d9bc15',
-    description: 'This thesis therefore presents the design, modelling and evaluation of a compliant bi-state switching mechanism designed for fabrication from a silicon wafer and integrated with the horizontal clutch and braking system sub-components of mechanical chronographs. The functional requirements of the chronograph sub-functions include reliable switching between the engaged and braking states, secure gear engagement with minimal misalignment during the engaged state, and precise timekeeping through minimal brake timing delay and slippage of the chronograph seconds hand during the braked state. The design is modelled and validated using both an analytical pseudo-rigid body model and a numerical finite element model. A scaled PETG-based proof-of-concept was then fabricated to verify the performance.',
-  }
+    linkLabel: 'View in the TU Delft repository',
+    project: 'compliant-chronograph',
+  },
 ];
 
-const statusStyles = {
-  'published': 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  'in-progress': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-  'under-embargo': 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-};
+const isMe = (author: string) => author.includes("van 't Sant");
 
 export default function Publications() {
   return (
     <>
       <SEOHead title="Publications" description="Research publications and thesis work by Josh van 't Sant." />
-      
-      <div className="min-h-screen">
-        <section className="py-24 md:py-32 px-6 lg:px-8 border-b border-border">
-          <div className="max-w-4xl mx-auto text-center space-y-4">
-            <h1 className="text-5xl md:text-7xl font-light tracking-wide">Publications</h1>
-            <p className="text-muted-foreground font-light text-lg">
-              Research output and academic contributions
+
+      <section className="border-t border-border py-20 md:py-28 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-10 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+            <h2 className="text-4xl md:text-5xl font-light tracking-wide">Publications</h2>
+            <p className="text-base text-muted-foreground font-light tracking-wide max-w-xl md:text-right">
+              Research output and academic contributions in soft robotics and compliant mechanisms.
             </p>
           </div>
-        </section>
 
-        <section className="py-16 px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto space-y-6">
-            {publications.map((pub, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="border border-border rounded-sm p-6 space-y-3"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-lg font-light tracking-wide leading-snug">
-                    {pub.title}
-                  </h3>
-                  <span className={`shrink-0 px-2 py-1 text-xs rounded-sm ${statusStyles[pub.status]}`}>
-                    {pub.status === 'in-progress' ? 'In Progress' : pub.status === 'under-review' ? 'Under Review' : 'Published'}
-                  </span>
-                </div>
-                <p className="text-sm font-light text-muted-foreground">{pub.authors}</p>
-                <p className="text-sm font-light text-muted-foreground">
-                  {pub.venue} · {pub.year}
-                </p>
-                {pub.description && (
-                  <p className="text-sm font-light text-muted-foreground leading-relaxed">
-                    {pub.description}
-                  </p>
-                )}
-                {pub.link && (
-                <a
-                  href={pub.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-light hover:text-muted-foreground transition-colors"
-                >
-                  <ExternalLink className="size-4" />
-                  View Paper
-                </a>
-              )}
-              </motion.div>
-            ))}
-          </div>
-        </section>
-      </div>
+          <ol className="space-y-6 md:space-y-10">
+            {publications.map((pub) => {
+              const project = projects.find((p) => p.slug === pub.project);
+              return (
+                <li key={pub.link}>
+                  <ScrollReveal>
+                    <article className="grid md:grid-cols-[2fr_3fr] border border-border rounded-sm overflow-hidden">
+                      {project?.drawing ? (
+                        <Link
+                          to={`/project/${project.slug}`}
+                          aria-label={`Project: ${project.title}`}
+                          className="group relative flex items-center overflow-hidden border-b md:border-b-0 md:border-r border-border bg-background focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground"
+                        >
+                          <img
+                            src={project.drawing}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full aspect-[3/2] object-contain bg-background dark:invert dark:hue-rotate-180 dark:bg-foreground transition-transform duration-700 group-hover:scale-[1.03]"
+                          />
+                        </Link>
+                      ) : (
+                        <div className="hidden md:grid place-items-center bg-muted">
+                          <BookOpen className="size-8 text-muted-foreground/50" strokeWidth={1} aria-hidden="true" />
+                        </div>
+                      )}
+
+                      <div className="flex flex-col p-5 md:p-8 lg:p-10">
+                        <p className="flex items-baseline justify-between gap-4 text-sm font-light text-muted-foreground">
+                          {pub.type}
+                          <span className="text-2xl lg:text-3xl tracking-wide tabular-nums text-muted-foreground/60">
+                            {pub.year}
+                          </span>
+                        </p>
+                        <h3 className="mt-3 text-xl lg:text-2xl font-light tracking-wide leading-snug text-balance">
+                          {pub.title}
+                        </h3>
+                        <p className="mt-3 text-sm font-light text-muted-foreground">
+                          {pub.authors.map((author, i) => (
+                            <span key={author} className={isMe(author) ? 'text-foreground' : undefined}>
+                              {author}
+                              {i < pub.authors.length - 1 && ', '}
+                            </span>
+                          ))}
+                        </p>
+                        <p className="mt-1 text-sm font-light text-muted-foreground">{pub.venue}</p>
+                        <p className="mt-5 mb-6 text-sm font-light text-muted-foreground leading-relaxed">
+                          {pub.description}
+                        </p>
+                        <a
+                          href={pub.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-auto self-start inline-flex items-center gap-1.5 border-b border-foreground/30 pb-0.5 text-sm font-light transition-colors hover:border-foreground"
+                        >
+                          {pub.linkLabel}
+                          <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                        </a>
+                      </div>
+                    </article>
+                  </ScrollReveal>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
     </>
   );
 }

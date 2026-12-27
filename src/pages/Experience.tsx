@@ -1,207 +1,146 @@
-import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase, FlaskConical, Calendar, Building2 } from 'lucide-react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
+import { Briefcase, GraduationCap } from 'lucide-react';
+import { projectsOf, RoleCard } from '@/components/experience/RoleCard';
+import { RoleFocus } from '@/components/experience/RoleFocus';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { timeline, type Role, type TimelineRow } from '@/data/experience';
+import { cn } from '@/lib/utils';
 
-const education = [
-  {
-    title: 'MSc in Mechanical Engineering',
-    organisation: 'TU Delft',
-    period: '2022 – 2024',
-    description: 'Specialisation in BioMechanical Design and master thesis on compliant mechanisms.',
-  },
-  {
-    title: 'BE(Hons) in Mechatronics Engineering',
-    organisation: 'University of Canterbury',
-    period: '2014 – 2018',
-    description: 'Specialisation in robotics and bachelor thesis on medical device design.',
-  },
-];
+/** With only one side in use, the dates balance the other side. */
+const isSingle = (row: TimelineRow) => !row.centre && !(row.left && row.right);
 
-const researchExperience = [
-  {
-    title: 'Research Assistant',
-    organisation: 'TU Delft · BioMorphic Intelligence Lab',
-    period: "Jul '25 – present",
-    description: 'Development of soft robotic grippers and bio-inspired systems for adaptive manipulation.',
-  },
-  {
-    title: 'Thesis Project',
-    organisation: 'Flexous',
-    period: "Dec '23 – Oct '24",
-    description: 'Development of compliant chronograph mechanism for a mechanical watch.',
-  },
-];
-
-const industryExperience = [
-  {
-    title: 'Space & Mechanical Design Engineer',
-    organisation: 'ISISpace',
-    period: "Jul '25 – Dec '25",
-    description: 'Space hardware design and mechanical system development for small satellite platforms.',
-  },
-  {
-    title: 'Engineering Consultant & Project Manager',
-    organisation: 'Health New Zealand | Te Whatu Ora Te Matau a Māui',
-    period: "Jun '20 - Aug '22",
-    description: "Provided engineering skills and project management for multiple projects at the main hospital in Hawke's Bay.",
-  },
-  {
-    title: 'Mechanical Design Consultant',
-    organisation: 'Brevity',
-    period: "2018 - 2019",
-    description: "Designed, managed, and delivered multiple mechanical projects across industries and cities in New Zealand.",
-  },
-];
-
-interface TimelineItemProps {
-  title: string;
-  organisation: string;
-  period: string;
-  description: string;
-  index: number;
-  isLast: boolean;
+// How each role that has projects looks on the timeline, so its card can slide out of it unchanged.
+type Spot = { role: Role; mirrored?: boolean; periodOutside?: boolean; nested?: boolean };
+const spots: Record<string, Spot> = {};
+for (const row of timeline) {
+  for (const role of [...(row.left ?? []), ...(row.right ?? []), ...(row.centre ? [row.centre] : [])]) {
+    if (projectsOf(role).length) {
+      spots[role.id] = { role, mirrored: row.right?.includes(role), periodOutside: isSingle(row) };
+    }
+    if (role.within && projectsOf(role.within).length) spots[role.within.id] = { role: role.within, nested: true };
+  }
 }
 
-function TimelineItem({ title, organisation, period, description, index, isLast }: TimelineItemProps) {
-  return (
-    <motion.div
-      className="relative flex gap-4"
-      initial={{ opacity: 0, x: -10 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: index * 0.1 }}
-    >
-      {/* Dot and line — always visible, fixed height */}
-      <div className="flex flex-col items-center">
-        <div className="size-2 rounded-full bg-red-500 mt-1.5 shrink-0 z-10" />
-        <div className="w-px h-8 bg-red-500/30 mt-2" />
-      </div>
-
-      {/* Card — flex-1 min-w-0 forces consistent width */}
-      <div className="pb-8 flex-1 min-w-0">
-        <div className="border border-border rounded-sm p-4 space-y-2 hover:bg-accent/50 transition-colors">
-          <h3 className="text-base font-light tracking-wide">{title}</h3>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Building2 className="size-3" />
-              {organisation}
-            </span>
-            <span className="flex items-center gap-1">
-              <Calendar className="size-3" />
-              {period}
-            </span>
-          </div>
-          <p className="text-sm font-light text-muted-foreground leading-relaxed line-clamp-3">
-            {description}
-          </p>
-        </div>
-      </div>
-    </motion.div>
-  );
+interface RowProps {
+  row: TimelineRow;
+  liftedId?: string;
+  onOpen: (id: string) => void;
 }
 
-interface ColumnProps {
-  icon: React.ReactNode;
-  title: string;
-  items: typeof education;
-  startDelay?: number;
-}
-
-function Column({ icon, title, items, startDelay = 0 }: ColumnProps) {
-  return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="text-foreground/60">{icon}</div>
-        <h2 className="text-2xl md:text-3xl font-light tracking-wide">{title}</h2>
-      </div>
-      <div>
-        {items.map((item, i) => (
-          <TimelineItem
-            key={i}
-            {...item}
-            index={i + startDelay}
-            isLast={i === items.length - 1}
-          />
+function Row({ row, ...card }: RowProps) {
+  if (row.centre) {
+    return (
+      <li className="md:max-w-lg mx-auto">
+        <RoleCard role={row.centre} side="centre" {...card} />
+      </li>
+    );
+  }
+  const column = (side: 'left' | 'right') =>
+    row[side] ? (
+      <div className="flex flex-col gap-6">
+        {row[side]!.map((role) => (
+          <RoleCard key={role.id} role={role} side={side} periodOutside={isSingle(row)} {...card} />
         ))}
       </div>
-    </div>
+    ) : (
+      <p
+        aria-hidden="true"
+        className={cn(
+          'hidden md:block self-center text-3xl lg:text-4xl font-light tracking-wide tabular-nums text-muted-foreground/60',
+          side === 'left' && 'text-right',
+        )}
+      >
+        {(row.left ?? row.right)![0].period}
+      </p>
+    );
+  return (
+    <li className="grid gap-6 md:grid-cols-2 md:gap-16">
+      {column('left')}
+      {column('right')}
+    </li>
   );
 }
 
 export default function Experience() {
+  const line = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: line, offset: ['start 75%', 'end 60%'] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+  // The opened role lives in the browser history, so the back button closes it
+  // and coming back from a project shows it again.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const roleId = (location.state as { role?: string } | null)?.role;
+  const [shown, setShown] = useState<string>();
+
+  const open = (role: string) => navigate({ ...location }, { state: { role } });
+  const close = useCallback(() => navigate(-1), [navigate]);
+
+  const arrived = useRef(false);
+  useLayoutEffect(() => {
+    // Back from a project page: first put the timeline where the card came from.
+    if (roleId && !arrived.current) {
+      document.querySelector(`[data-role="${roleId}"]`)?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+    arrived.current = true;
+    if (roleId && spots[roleId]) setShown(roleId);
+  }, [roleId]);
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <SEOHead
         title="Experience"
         description="Education, research, and professional engineering experience of Josh van 't Sant."
       />
 
-      <div className="min-h-screen">
-        {/* Header */}
-        <section className="py-24 md:py-32 px-6 lg:px-8 border-b border-border">
-          <div className="max-w-4xl mx-auto text-center space-y-4">
-            <h1 className="text-5xl md:text-7xl font-light tracking-wide">
-              Experience
-            </h1>
-            <p className="text-muted-foreground font-light text-lg">
-              Education, research, and professional work
-            </p>
-          </div>
-        </section>
+      <div className="min-h-screen border-t border-border">
+        <section className="py-20 md:py-28 px-4 md:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="mb-10 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+              <h2 className="text-4xl md:text-5xl font-light tracking-wide">Experience</h2>
+              <p className="text-base text-muted-foreground font-light tracking-wide max-w-xl md:text-right">
+                Education, research, and professional work, newest first. Select a role to see the
+                projects behind it.
+              </p>
+            </div>
 
-        {/* Two column layout */}
-        <section className="py-16 px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 lg:gap-20">
-            
-            {/* Left — Education */}
-            <Column
-              icon={<GraduationCap className="size-6" />}
-              title="Education"
-              items={education}
-            />
+            <div className="hidden md:grid grid-cols-2 gap-16 mb-12">
+              <h3 className="flex items-center justify-center gap-3 text-2xl lg:text-3xl font-light tracking-wide">
+                <GraduationCap className="size-6 text-foreground/60" strokeWidth={1.5} aria-hidden="true" />
+                Education &amp; Research
+              </h3>
+              <h3 className="flex items-center justify-center gap-3 text-2xl lg:text-3xl font-light tracking-wide">
+                <Briefcase className="size-6 text-foreground/60" strokeWidth={1.5} aria-hidden="true" />
+                Industry
+              </h3>
+            </div>
 
-            {/* Right — Experience */}
-            <div className="space-y-12">
-              <div className="space-y-6">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="text-foreground/60">
-                    <FlaskConical className="size-6" />
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-light tracking-wide">
-                    Research
-                  </h2>
-                </div>
-                {researchExperience.map((item, i) => (
-                  <TimelineItem
-                    key={i}
-                    {...item}
-                    index={i}
-                    isLast={i === researchExperience.length - 1}
-                  />
-                ))}
+            <div ref={line} className="relative max-md:pl-6">
+              {/* The line, drawn in while scrolling */}
+              <div aria-hidden="true" className="absolute inset-y-0 left-0 md:left-1/2 w-px md:-translate-x-1/2 bg-border">
+                <motion.div className="size-full origin-top bg-foreground/50" style={{ scaleY: drawn }} />
               </div>
-
-              <div className="space-y-6">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="text-foreground/60">
-                    <Briefcase className="size-6" />
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-light tracking-wide">
-                    Industry
-                  </h2>
-                </div>
-                {industryExperience.map((item, i) => (
-                  <TimelineItem
-                    key={i}
-                    {...item}
-                    index={i + researchExperience.length}
-                    isLast={i === industryExperience.length - 1}
-                  />
+              <ol className="relative space-y-6 md:space-y-10">
+                {timeline.map((row, i) => (
+                  <Row key={i} row={row} liftedId={shown} onOpen={open} />
                 ))}
-              </div>
+              </ol>
             </div>
           </div>
         </section>
       </div>
-    </>
+
+      {shown && (
+        <RoleFocus
+          key={shown}
+          {...spots[shown]}
+          closing={!roleId}
+          onClose={close}
+          onClosed={() => setShown(undefined)}
+        />
+      )}
+    </MotionConfig>
   );
 }
