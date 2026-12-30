@@ -46,7 +46,7 @@ export const timeline: TimelineRow[] = [
         title: 'Researcher',
         organisation: 'TU Delft · Industrial Design Engineering',
         period: '2026 – present',
-        description: 'Computational design of compliant metamaterials, with Dr. Jun Wu.',
+        description: 'Computational design and testing of mechanical metamaterials for 3D-printed footwear, with Dr. Jun Wu.',
         projects: ['shoe'],
       },
     ],
